@@ -15,6 +15,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -36,7 +38,7 @@ class JReadifyTest {
         Path outFile = Path.of("book.pdf");
         Chapter ch = new Chapter("Cap 1", "<h1>Cap 1</h1>");
 
-        when(markdownRenderer.render(mds)).thenReturn(List.of(ch));
+        when(markdownRenderer.render(eq(mds), any())).thenReturn(List.of(ch));
         when(pdfAssembler.accept(EbookFormat.PDF)).thenReturn(true);
 
         JReadify jReadify = new JReadify(markdownRenderer, List.of(pdfAssembler), plugins);
@@ -53,7 +55,7 @@ class JReadifyTest {
     @Test
     void shouldFailWhenNoAssemblerAcceptsFormat() {
         List<String> mds = List.of();
-        when(markdownRenderer.render(mds)).thenReturn(List.of());
+        when(markdownRenderer.render(eq(mds), any())).thenReturn(List.of());
         when(pdfAssembler.accept(EbookFormat.EPUB)).thenReturn(false);
 
         JReadify jReadify = new JReadify(markdownRenderer, List.of(pdfAssembler), plugins);

@@ -26,8 +26,8 @@ public class JReadifyWebConfig {
     }
 
     @Bean
-    public MarkdownRenderer markdownRenderer(Plugins plugins) {
-        return MarkdownRenderer.create(plugins);
+    public MarkdownRenderer markdownRenderer() {
+        return MarkdownRenderer.create();
     }
 
     @Bean

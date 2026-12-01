@@ -27,7 +27,7 @@ public class JReadify {
         Path outputFilesDir = params.getOutputFilesDir();
 
         List<String> markdownContents = markdownRepository.getMarkdownContents();
-        List<Chapter> chapters = markdownRenderer.render(markdownContents);
+        List<Chapter> chapters = markdownRenderer.render(markdownContents, plugins::rendered);
         Ebook ebook = new Ebook(format, outputFilesDir, chapters);
 
         var ebookAssembler = ebookAssemblers.stream()

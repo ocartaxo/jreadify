@@ -6,6 +6,10 @@ module jreadify.core {
     exports jreadify.plugin;
 
     uses jreadify.application.EbookAssembler;
+    uses jreadify.application.MarkdownRenderer;
     uses jreadify.plugin.AfterRenderPlugin;
     uses jreadify.plugin.AfterGeneratePlugin;
+
+    provides jreadify.application.MarkdownRenderer
+            with jreadify.md.MD2HtmlRender;
 }

@@ -1,7 +1,6 @@
 package jreadify.md;
 
 import jreadify.domain.Chapter;
-import jreadify.plugin.Plugins;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -18,13 +17,9 @@ class MD2HtmlRenderTest {
                 "# *SOLID* com `Java`\n\nTexto 2."
         );
 
-        Plugins plugins = new Plugins(
-                List.of(html -> html + "<!--styled-->"),
-                List.of()
-        );
-        MD2HtmlRender renderer = new MD2HtmlRender(plugins);
+        MD2HtmlRender renderer = new MD2HtmlRender();
 
-        List<Chapter> chapters = renderer.render(markdowns);
+        List<Chapter> chapters = renderer.render(markdowns, html -> html + "<!--styled-->");
 
         assertEquals(2, chapters.size());
         assertEquals("Introdução", chapters.get(0).title());

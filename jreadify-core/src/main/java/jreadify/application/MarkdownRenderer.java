@@ -1,17 +1,24 @@
 package jreadify.application;
 
 import jreadify.domain.Chapter;
-import jreadify.md.MD2HtmlRender;
-import jreadify.plugin.Plugins;
 
 import java.util.List;
+import java.util.ServiceLoader;
+import java.util.function.UnaryOperator;
 
 @FunctionalInterface
 public interface MarkdownRenderer {
 
-    List<Chapter> render(List<String> markdownContents);
+    List<Chapter> render(List<String> markdownContents, UnaryOperator<String> htmlTransformer);
 
-    static MarkdownRenderer create(Plugins plugins) {
-        return new MD2HtmlRender(plugins);
+    default List<Chapter> render(List<String> markdownContents) {
+        return render(markdownContents, UnaryOperator.identity());
+    }
+
+    static MarkdownRenderer create() {
+        return ServiceLoader.load(MarkdownRenderer.class)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Nenhuma implementação de MarkdownRenderer encontrada via ServiceLoader"));
     }
 }

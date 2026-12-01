@@ -28,6 +28,7 @@
         <html2pdf.version>5.0.1</html2pdf.version>
         <epublib.version>3.1</epublib.version>
         <kxml2.version>2.5.1-SNAPSHOT</kxml2.version>
+        <archunit.version>1.2.1</archunit.version>
     </properties>
 
     <dependencyManagement>
@@ -97,6 +98,11 @@
                 <exclusions>
                     <exclusion><groupId>org.xmlpull</groupId><artifactId>xmlpull</artifactId></exclusion>
                 </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
