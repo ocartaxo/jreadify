@@ -1,9 +1,7 @@
 package br.com.paradizo.tema;
 
-import jreadify.plugin.AfterRenderPlugin;
+import jreadify.plugin.Plugins;
 import org.junit.jupiter.api.Test;
-
-import java.util.ServiceLoader;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -20,12 +18,10 @@ class ParadizoTest {
     }
 
     @Test
-    void shouldBeDiscoverableViaServiceLoader() {
-        boolean found = ServiceLoader.load(AfterRenderPlugin.class)
-                .stream()
-                .map(ServiceLoader.Provider::type)
-                .anyMatch(Paradizo.class::equals);
+    void shouldBeDiscoverableAndInvokedViaCoreServiceLoaderOnModulePath() {
+        Plugins plugins = Plugins.loadFromClasspath();
+        String styledHtml = plugins.rendered("<h1>Teste JPMS</h1>");
 
-        assertTrue(found);
+        assertTrue(styledHtml.contains("border-bottom: 1px dashed black;"));
     }
 }

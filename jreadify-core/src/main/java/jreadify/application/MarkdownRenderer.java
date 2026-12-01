@@ -1,6 +1,8 @@
 package jreadify.application;
 
 import jreadify.domain.Chapter;
+import jreadify.md.MD2HtmlRender;
+import jreadify.plugin.Plugins;
 
 import java.util.List;
 
@@ -8,4 +10,8 @@ import java.util.List;
 public interface MarkdownRenderer {
 
     List<Chapter> render(List<String> markdownContents);
+
+    static MarkdownRenderer create(Plugins plugins) {
+        return new MD2HtmlRender(plugins);
+    }
 }

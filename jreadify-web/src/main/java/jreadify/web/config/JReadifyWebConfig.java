@@ -3,7 +3,6 @@ package jreadify.web.config;
 import jreadify.application.EbookAssembler;
 import jreadify.application.JReadify;
 import jreadify.application.MarkdownRenderer;
-import jreadify.md.MD2HtmlRender;
 import jreadify.plugin.Plugins;
 import org.springframework.beans.factory.config.BeanFactoryPostProcessor;
 import org.springframework.context.annotation.Bean;
@@ -11,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 
-@Configuration
+@Configuration(proxyBeanMethods = false)
 public class JReadifyWebConfig {
 
     @Bean
@@ -28,7 +27,7 @@ public class JReadifyWebConfig {
 
     @Bean
     public MarkdownRenderer markdownRenderer(Plugins plugins) {
-        return new MD2HtmlRender(plugins);
+        return MarkdownRenderer.create(plugins);
     }
 
     @Bean
