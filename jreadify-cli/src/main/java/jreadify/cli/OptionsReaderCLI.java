@@ -1,6 +1,7 @@
 package jreadify.cli;
 
 import jreadify.application.JReadifyParams;
+import jreadify.application.MarkdownRepository;
 import jreadify.domain.EbookFormat;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.DefaultParser;
@@ -138,14 +139,18 @@ class OptionsReaderCLI implements JReadifyParams {
         return verboseMode;
     }
 
-    @Override
-    public EbookFormat getFormat() {
-        return format;
+    Path getMdFilesDir() {
+        return mdFilesDir;
     }
 
     @Override
-    public Path getMdFilesDir() {
-        return mdFilesDir;
+    public MarkdownRepository getMarkdownRepository() {
+        return new FileSystemMarkdownRepository(mdFilesDir);
+    }
+
+    @Override
+    public EbookFormat getFormat() {
+        return format;
     }
 
     @Override

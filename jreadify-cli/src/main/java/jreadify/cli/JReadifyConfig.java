@@ -2,6 +2,7 @@ package jreadify.cli;
 
 import jreadify.application.EbookAssembler;
 import jreadify.application.JReadify;
+import jreadify.application.MarkdownRenderer;
 import jreadify.md.MD2HtmlRender;
 import jreadify.plugin.Plugins;
 import org.springframework.beans.factory.config.BeanFactoryPostProcessor;
@@ -26,12 +27,12 @@ class JReadifyConfig {
     }
 
     @Bean
-    MD2HtmlRender md2HtmlRender(Plugins plugins) {
+    MarkdownRenderer markdownRenderer(Plugins plugins) {
         return new MD2HtmlRender(plugins);
     }
 
     @Bean
-    JReadify jReadify(MD2HtmlRender md2HtmlRender, List<EbookAssembler> ebookAssemblers, Plugins plugins) {
-        return new JReadify(md2HtmlRender, ebookAssemblers, plugins);
+    JReadify jReadify(MarkdownRenderer markdownRenderer, List<EbookAssembler> ebookAssemblers, Plugins plugins) {
+        return new JReadify(markdownRenderer, ebookAssemblers, plugins);
     }
 }

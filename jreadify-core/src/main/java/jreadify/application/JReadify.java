@@ -3,7 +3,6 @@ package jreadify.application;
 import jreadify.domain.Chapter;
 import jreadify.domain.Ebook;
 import jreadify.domain.EbookFormat;
-import jreadify.md.MD2HtmlRender;
 import jreadify.plugin.Plugins;
 
 import java.nio.file.Path;
@@ -12,22 +11,23 @@ import java.util.Objects;
 
 public class JReadify {
 
-    private final MD2HtmlRender md2HtmlRender;
+    private final MarkdownRenderer markdownRenderer;
     private final List<EbookAssembler> ebookAssemblers;
     private final Plugins plugins;
 
-    public JReadify(MD2HtmlRender md2HtmlRender, List<EbookAssembler> ebookAssemblers, Plugins plugins) {
-        this.md2HtmlRender = Objects.requireNonNull(md2HtmlRender);
+    public JReadify(MarkdownRenderer markdownRenderer, List<EbookAssembler> ebookAssemblers, Plugins plugins) {
+        this.markdownRenderer = Objects.requireNonNull(markdownRenderer);
         this.ebookAssemblers = List.copyOf(ebookAssemblers);
         this.plugins = Objects.requireNonNull(plugins);
     }
 
     public void execute(JReadifyParams params) {
         EbookFormat format = params.getFormat();
-        Path mdFilesDir = params.getMdFilesDir();
+        MarkdownRepository markdownRepository = params.getMarkdownRepository();
         Path outputFilesDir = params.getOutputFilesDir();
 
-        List<Chapter> chapters = md2HtmlRender.render(mdFilesDir);
+        List<String> markdownContents = markdownRepository.getMarkdownContents();
+        List<Chapter> chapters = markdownRenderer.render(markdownContents);
         Ebook ebook = new Ebook(format, outputFilesDir, chapters);
 
         var ebookAssembler = ebookAssemblers.stream()

@@ -2,6 +2,7 @@ package jreadify.cli;
 
 import jreadify.application.JReadify;
 import jreadify.application.JReadifyParams;
+import jreadify.application.MarkdownRepository;
 import jreadify.domain.EbookFormat;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -25,10 +26,11 @@ class JReadifyIntegrationTest {
     @Test
     void shouldGeneratePdfEpubAndHtmlEndToEnd(@TempDir Path tempDir) throws IOException {
         Path mdDir = Files.createDirectory(tempDir.resolve("livro"));
-        Files.writeString(mdDir.resolve("01-orientacao-objetos.md"),
-                "# Para que serve OO?\n\nOrientação a Objetos em ação.", StandardCharsets.UTF_8);
         Files.writeString(mdDir.resolve("02-solid.md"),
                 "# Princípios S.O.L.I.D.\n\nCódigo limpo e extensível.", StandardCharsets.UTF_8);
+        Files.writeString(mdDir.resolve("01-orientacao-objetos.md"),
+                "# Para que serve OO?\n\nOrientação a Objetos em ação.", StandardCharsets.UTF_8);
+        Files.writeString(mdDir.resolve("ignorar.txt"), "Ignorado", StandardCharsets.UTF_8);
 
         // 1. PDF
         Path pdfOut = tempDir.resolve("saida.pdf");
@@ -60,13 +62,13 @@ class JReadifyIntegrationTest {
     private JReadifyParams params(EbookFormat format, Path mdDir, Path out) {
         return new JReadifyParams() {
             @Override
-            public EbookFormat getFormat() {
-                return format;
+            public MarkdownRepository getMarkdownRepository() {
+                return new FileSystemMarkdownRepository(mdDir);
             }
 
             @Override
-            public Path getMdFilesDir() {
-                return mdDir;
+            public EbookFormat getFormat() {
+                return format;
             }
 
             @Override

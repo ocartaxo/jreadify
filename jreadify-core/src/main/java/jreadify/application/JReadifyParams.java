@@ -6,9 +6,9 @@ import java.nio.file.Path;
 
 public interface JReadifyParams {
 
-    EbookFormat getFormat();
+    MarkdownRepository getMarkdownRepository();
 
-    Path getMdFilesDir();
+    EbookFormat getFormat();
 
     Path getOutputFilesDir();
 }

@@ -15,6 +15,7 @@
         <module>jreadify-epub</module>
         <module>jreadify-html</module>
         <module>jreadify-cli</module>
+        <module>jreadify-web</module>
     </modules>
 
     <properties>

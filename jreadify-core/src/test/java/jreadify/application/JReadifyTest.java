@@ -3,7 +3,6 @@ package jreadify.application;
 import jreadify.domain.Chapter;
 import jreadify.domain.Ebook;
 import jreadify.domain.EbookFormat;
-import jreadify.md.MD2HtmlRender;
 import jreadify.plugin.Plugins;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,7 +22,7 @@ import static org.mockito.Mockito.when;
 class JReadifyTest {
 
     @Mock
-    private MD2HtmlRender md2HtmlRender;
+    private MarkdownRenderer markdownRenderer;
 
     @Mock
     private EbookAssembler pdfAssembler;
@@ -33,15 +32,15 @@ class JReadifyTest {
 
     @Test
     void shouldSelectMatchingAssemblerAndTriggerAfterGenerateHook() {
-        Path mdDir = Path.of("mds");
+        List<String> mds = List.of("# Cap 1");
         Path outFile = Path.of("book.pdf");
         Chapter ch = new Chapter("Cap 1", "<h1>Cap 1</h1>");
 
-        when(md2HtmlRender.render(mdDir)).thenReturn(List.of(ch));
+        when(markdownRenderer.render(mds)).thenReturn(List.of(ch));
         when(pdfAssembler.accept(EbookFormat.PDF)).thenReturn(true);
 
-        JReadify jReadify = new JReadify(md2HtmlRender, List.of(pdfAssembler), plugins);
-        jReadify.execute(stubParams(EbookFormat.PDF, mdDir, outFile));
+        JReadify jReadify = new JReadify(markdownRenderer, List.of(pdfAssembler), plugins);
+        jReadify.execute(stubParams(EbookFormat.PDF, () -> mds, outFile));
 
         ArgumentCaptor<Ebook> ebookCaptor = ArgumentCaptor.forClass(Ebook.class);
         verify(pdfAssembler).assemble(ebookCaptor.capture());
@@ -53,25 +52,26 @@ class JReadifyTest {
 
     @Test
     void shouldFailWhenNoAssemblerAcceptsFormat() {
-        when(md2HtmlRender.render(Path.of("mds"))).thenReturn(List.of());
+        List<String> mds = List.of();
+        when(markdownRenderer.render(mds)).thenReturn(List.of());
         when(pdfAssembler.accept(EbookFormat.EPUB)).thenReturn(false);
 
-        JReadify jReadify = new JReadify(md2HtmlRender, List.of(pdfAssembler), plugins);
+        JReadify jReadify = new JReadify(markdownRenderer, List.of(pdfAssembler), plugins);
 
         assertThrows(IllegalArgumentException.class, () ->
-                jReadify.execute(stubParams(EbookFormat.EPUB, Path.of("mds"), Path.of("book.epub"))));
+                jReadify.execute(stubParams(EbookFormat.EPUB, () -> mds, Path.of("book.epub"))));
     }
 
-    private JReadifyParams stubParams(EbookFormat format, Path mdDir, Path outFile) {
+    private JReadifyParams stubParams(EbookFormat format, MarkdownRepository repository, Path outFile) {
         return new JReadifyParams() {
             @Override
-            public EbookFormat getFormat() {
-                return format;
+            public MarkdownRepository getMarkdownRepository() {
+                return repository;
             }
 
             @Override
-            public Path getMdFilesDir() {
-                return mdDir;
+            public EbookFormat getFormat() {
+                return format;
             }
 
             @Override

@@ -3,11 +3,7 @@ package jreadify.md;
 import jreadify.domain.Chapter;
 import jreadify.plugin.Plugins;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -16,10 +12,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MD2HtmlRenderTest {
 
     @Test
-    void shouldRenderMarkdownFilesInSortedOrderAndExtractFormattedHeadings(@TempDir Path tempDir) throws IOException {
-        Files.writeString(tempDir.resolve("02-segundo.md"), "# *SOLID* com `Java`\n\nTexto 2.");
-        Files.writeString(tempDir.resolve("01-primeiro.md"), "# Introdução\n\nTexto 1.");
-        Files.writeString(tempDir.resolve("ignorar.txt"), "Não é markdown");
+    void shouldRenderMarkdownStringsAndExtractFormattedHeadings() {
+        List<String> markdowns = List.of(
+                "# Introdução\n\nTexto 1.",
+                "# *SOLID* com `Java`\n\nTexto 2."
+        );
 
         Plugins plugins = new Plugins(
                 List.of(html -> html + "<!--styled-->"),
@@ -27,7 +24,7 @@ class MD2HtmlRenderTest {
         );
         MD2HtmlRender renderer = new MD2HtmlRender(plugins);
 
-        List<Chapter> chapters = renderer.render(tempDir);
+        List<Chapter> chapters = renderer.render(markdowns);
 
         assertEquals(2, chapters.size());
         assertEquals("Introdução", chapters.get(0).title());
