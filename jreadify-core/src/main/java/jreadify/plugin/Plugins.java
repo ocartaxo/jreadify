@@ -1,6 +1,5 @@
 package jreadify.plugin;
 
-import jreadify.domain.Chapter;
 import jreadify.domain.Ebook;
 
 import java.util.List;
@@ -30,12 +29,12 @@ public class Plugins {
         return new Plugins(renderPlugins, generatePlugins);
     }
 
-    public void rendered(Chapter chapter) {
-        String html = chapter.getHtmlContent();
+    public String rendered(String html) {
+        String currentHtml = html;
         for (AfterRenderPlugin plugin : afterRenderPlugins) {
-            html = plugin.afterRender(html);
+            currentHtml = plugin.afterRender(currentHtml);
         }
-        chapter.setHtmlContent(html);
+        return currentHtml;
     }
 
     public void generated(Ebook ebook) {

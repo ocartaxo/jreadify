@@ -38,7 +38,7 @@ public class HTMLAssembler implements EbookAssembler {
             for (var chapter : ebook.chapters()) {
                 var chapterFileName = getHTMLFileNameChapter(i++, chapter);
                 var chapterFileHTML = htmlDir.resolve(chapterFileName);
-                var html = HTML_TEMPLATE.formatted(chapter.getTitle(), chapter.getHtmlContent());
+                var html = HTML_TEMPLATE.formatted(chapter.title(), chapter.htmlContent());
 
                 Files.writeString(chapterFileHTML, html, StandardCharsets.UTF_8);
             }
@@ -48,7 +48,7 @@ public class HTMLAssembler implements EbookAssembler {
     }
 
     private String getHTMLFileNameChapter(int i, Chapter chapter) {
-        String rawTitle = chapter.getTitle() != null ? chapter.getTitle() : "chapter";
+        String rawTitle = !chapter.title().isBlank() ? chapter.title() : "chapter";
         return i + "_" + removeAccents(rawTitle.toLowerCase())
                 .replaceAll(NON_WORDS_PATTERN, "")
                 + ".html";

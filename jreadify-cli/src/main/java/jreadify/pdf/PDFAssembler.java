@@ -22,22 +22,19 @@ public class PDFAssembler implements EbookAssembler {
 
     @Override
     public void assemble(Ebook ebook) {
-
         Path outputFilesDir = ebook.outputFileDir();
 
-        try(var writer = new PdfWriter(Files.newOutputStream(outputFilesDir));
-
-            var pdf = new PdfDocument(writer);
-            var pdfDocument = new Document(pdf)) {
+        try (var writer = new PdfWriter(Files.newOutputStream(outputFilesDir));
+             var pdf = new PdfDocument(writer);
+             var pdfDocument = new Document(pdf)) {
 
             ebook.chapters().forEach(chapter -> {
-                String html = chapter.getHtmlContent();
+                String html = chapter.htmlContent();
                 List<IElement> convertToElements = HtmlConverter.convertToElements(html);
                 convertToElements.forEach(element -> pdfDocument.add((IBlockElement) element));
                 if (!ebook.isLastChapter(chapter)) {
                     pdfDocument.add(new AreaBreak(AreaBreakType.NEXT_PAGE));
                 }
-
             });
 
         } catch (Exception ex) {

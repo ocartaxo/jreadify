@@ -1,6 +1,8 @@
 package jreadify.plugin;
 
+import jreadify.domain.Ebook;
+
 public interface AfterGeneratePlugin {
 
-    void afterGenerate(ReadOnlyEbook ebook);
+    void afterGenerate(Ebook ebook);
 }

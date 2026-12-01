@@ -24,8 +24,8 @@ public class EPUBAssembler implements EbookAssembler {
         Path outputFileDir = ebook.outputFileDir();
 
         for (Chapter chapter : ebook.chapters()) {
-            String html = chapter.getHtmlContent();
-            String chapterTitle = chapter.getTitle();
+            String html = chapter.htmlContent();
+            String chapterTitle = chapter.title();
 
             epub.addSection(chapterTitle,
                     new Resource(html.getBytes(StandardCharsets.UTF_8), MediatypeService.XHTML));

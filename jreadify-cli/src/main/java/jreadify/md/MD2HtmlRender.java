@@ -1,6 +1,7 @@
 package jreadify.md;
 
 import jreadify.domain.Chapter;
+import jreadify.domain.builder.ChapterBuilder;
 import jreadify.plugin.Plugins;
 import org.commonmark.node.Node;
 import org.commonmark.parser.Parser;
@@ -32,18 +33,18 @@ public class MD2HtmlRender {
     }
 
     private Chapter renderChapter(Path mdFile) {
-        Chapter chapter = new Chapter();
-        Node document = parseMarkdown(mdFile, chapter);
-        chapter.setHtmlContent(renderToHtml(document));
-        plugins.rendered(chapter);
-        return chapter;
+        var chapterBuilder = new ChapterBuilder();
+        Node document = parseMarkdown(mdFile, chapterBuilder);
+        String rawHtml = renderToHtml(document);
+        String styledHtml = plugins.rendered(rawHtml);
+        return chapterBuilder.withHtmlContent(styledHtml).build();
     }
 
-    private Node parseMarkdown(Path mdFile, Chapter chapter) {
+    private Node parseMarkdown(Path mdFile, ChapterBuilder chapterBuilder) {
         Parser parser = Parser.builder().build();
         try (var reader = Files.newBufferedReader(mdFile, StandardCharsets.UTF_8)) {
             Node document = parser.parseReader(reader);
-            document.accept(new TitleExtractor(chapter));
+            document.accept(new TitleExtractor(chapterBuilder));
             return document;
         } catch (IOException ex) {
             throw new IllegalStateException("Erro ao fazer parse do arquivo " + mdFile, ex);

@@ -1,6 +1,6 @@
 package jreadify.md;
 
-import jreadify.domain.Chapter;
+import jreadify.domain.builder.ChapterBuilder;
 import org.commonmark.node.AbstractVisitor;
 import org.commonmark.node.Code;
 import org.commonmark.node.Heading;
@@ -8,10 +8,10 @@ import org.commonmark.node.Text;
 
 class TitleExtractor extends AbstractVisitor {
 
-    private final Chapter chapter;
+    private final ChapterBuilder chapterBuilder;
 
-    TitleExtractor(Chapter chapter) {
-        this.chapter = chapter;
+    TitleExtractor(ChapterBuilder chapterBuilder) {
+        this.chapterBuilder = chapterBuilder;
     }
 
     @Override
@@ -29,7 +29,7 @@ class TitleExtractor extends AbstractVisitor {
                     title.append(code.getLiteral());
                 }
             });
-            chapter.setTitle(title.toString());
+            chapterBuilder.withTitle(title.toString());
         }
     }
 }

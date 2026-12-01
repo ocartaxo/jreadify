@@ -30,11 +30,11 @@ class MD2HtmlRenderTest {
         List<Chapter> chapters = renderer.render(tempDir);
 
         assertEquals(2, chapters.size());
-        assertEquals("Introdução", chapters.get(0).getTitle());
-        assertTrue(chapters.get(0).getHtmlContent().contains("<h1>Introdução</h1>"));
-        assertTrue(chapters.get(0).getHtmlContent().endsWith("<!--styled-->"));
+        assertEquals("Introdução", chapters.get(0).title());
+        assertTrue(chapters.get(0).htmlContent().contains("<h1>Introdução</h1>"));
+        assertTrue(chapters.get(0).htmlContent().endsWith("<!--styled-->"));
 
-        assertEquals("SOLID com Java", chapters.get(1).getTitle());
-        assertTrue(chapters.get(1).getHtmlContent().contains("<em>SOLID</em>"));
+        assertEquals("SOLID com Java", chapters.get(1).title());
+        assertTrue(chapters.get(1).htmlContent().contains("<em>SOLID</em>"));
     }
 }

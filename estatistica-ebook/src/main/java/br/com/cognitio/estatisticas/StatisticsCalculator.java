@@ -1,8 +1,8 @@
 package br.com.cognitio.estatisticas;
 
+import jreadify.domain.Chapter;
+import jreadify.domain.Ebook;
 import jreadify.plugin.AfterGeneratePlugin;
-import jreadify.plugin.ReadOnlyChapter;
-import jreadify.plugin.ReadOnlyEbook;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 
@@ -11,11 +11,11 @@ import java.text.Normalizer;
 public class StatisticsCalculator implements AfterGeneratePlugin {
 
     @Override
-    public void afterGenerate(ReadOnlyEbook ebook) {
+    public void afterGenerate(Ebook ebook) {
         WordsCount wordsCount = new WordsCount();
 
-        for (ReadOnlyChapter chapter : ebook.chapters()) {
-            String[] words = normalizeText(chapter.getHtmlContent()).trim().split("\\s+");
+        for (Chapter chapter : ebook.chapters()) {
+            String[] words = normalizeText(chapter.htmlContent()).trim().split("\\s+");
 
             for (final String word : words) {
                 if (!word.isBlank()) {
@@ -24,10 +24,8 @@ public class StatisticsCalculator implements AfterGeneratePlugin {
             }
         }
 
-        for (var count : wordsCount.entrySet()) {
-            String word = count.getKey();
-            Integer freq = count.getValue();
-            System.out.println(word + ": " + freq);
+        for (WordsCount.Count count : wordsCount) {
+            System.out.println(count.word() + ": " + count.occurrences());
         }
     }
 

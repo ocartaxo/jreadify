@@ -1,9 +1,9 @@
 package br.com.cognitio.estatisticas;
 
+import jreadify.domain.Chapter;
+import jreadify.domain.Ebook;
 import jreadify.domain.EbookFormat;
 import jreadify.plugin.AfterGeneratePlugin;
-import jreadify.plugin.ReadOnlyChapter;
-import jreadify.plugin.ReadOnlyEbook;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
@@ -20,24 +20,9 @@ class StatisticsCalculatorTest {
 
     @Test
     void shouldNormalizeAccentsPunctuationCaseAndIgnoreBlankWords() {
-        ReadOnlyChapter ch1 = stubChapter("Cap 1", "<h1>Orientação, orientação!</h1><p>Código sólido.</p>");
-        ReadOnlyChapter ch2 = stubChapter("Cap 2", "");
-        ReadOnlyEbook ebook = new ReadOnlyEbook() {
-            @Override
-            public EbookFormat format() {
-                return EbookFormat.PDF;
-            }
-
-            @Override
-            public Path outputFileDir() {
-                return Path.of("book.pdf");
-            }
-
-            @Override
-            public List<? extends ReadOnlyChapter> chapters() {
-                return List.of(ch1, ch2);
-            }
-        };
+        var ch1 = new Chapter("Cap 1", "<h1>Orientação, orientação!</h1><p>Código sólido.</p>");
+        var ch2 = new Chapter("Cap 2", "");
+        var ebook = new Ebook(EbookFormat.PDF, Path.of("book.pdf"), List.of(ch1, ch2));
 
         PrintStream originalOut = System.out;
         var buffer = new ByteArrayOutputStream();
@@ -52,7 +37,7 @@ class StatisticsCalculatorTest {
         assertTrue(output.contains("CODIGO: 1"));
         assertTrue(output.contains("ORIENTACAO: 2"));
         assertTrue(output.contains("SOLIDO: 1"));
-        assertFalse(output.contains(": 1\n") && output.startsWith(":"));
+        assertFalse(output.startsWith(":"));
     }
 
     @Test
@@ -63,19 +48,5 @@ class StatisticsCalculatorTest {
                 .anyMatch(StatisticsCalculator.class::equals);
 
         assertTrue(found);
-    }
-
-    private ReadOnlyChapter stubChapter(String title, String html) {
-        return new ReadOnlyChapter() {
-            @Override
-            public String getTitle() {
-                return title;
-            }
-
-            @Override
-            public String getHtmlContent() {
-                return html;
-            }
-        };
     }
 }
