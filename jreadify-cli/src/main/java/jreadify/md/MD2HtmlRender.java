@@ -2,15 +2,13 @@ package jreadify.md;
 
 import jreadify.domain.Chapter;
 import jreadify.plugin.Plugins;
-import org.commonmark.node.AbstractVisitor;
-import org.commonmark.node.Heading;
 import org.commonmark.node.Node;
-import org.commonmark.node.Text;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,9 +40,9 @@ public class MD2HtmlRender {
     }
 
     private Node parseMarkdown(Path mdFile, Chapter chapter) {
-        try {
-            Parser parser = Parser.builder().build();
-            Node document = parser.parseReader(Files.newBufferedReader(mdFile));
+        Parser parser = Parser.builder().build();
+        try (var reader = Files.newBufferedReader(mdFile, StandardCharsets.UTF_8)) {
+            Node document = parser.parseReader(reader);
             document.accept(new TitleExtractor(chapter));
             return document;
         } catch (IOException ex) {
@@ -57,9 +55,13 @@ public class MD2HtmlRender {
     }
 
     private List<Path> getMDFiles(Path mdFilesDir) {
-        PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:**/*.md");
+        PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:*.md");
         try (Stream<Path> mdFiles = Files.list(mdFilesDir)) {
-            return mdFiles.filter(matcher::matches).sorted().toList();
+            return mdFiles
+                    .filter(Files::isRegularFile)
+                    .filter(path -> matcher.matches(path.getFileName()))
+                    .sorted()
+                    .toList();
         } catch (IOException ex) {
             throw new IllegalStateException(
                     "Erro tentando encontrar arquivos .md em " + mdFilesDir.toAbsolutePath(), ex);

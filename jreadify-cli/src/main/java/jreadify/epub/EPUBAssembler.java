@@ -11,6 +11,7 @@ import nl.siegmann.epublib.service.MediatypeService;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -19,25 +20,23 @@ public class EPUBAssembler implements EbookAssembler {
 
     @Override
     public void assemble(Ebook ebook) {
-
         var epub = new Book();
-
         Path outputFileDir = ebook.outputFileDir();
 
         for (Chapter chapter : ebook.chapters()) {
             String html = chapter.getHtmlContent();
             String chapterTitle = chapter.getTitle();
 
-            epub.addSection(chapterTitle, new Resource(html.getBytes(), MediatypeService.XHTML));
+            epub.addSection(chapterTitle,
+                    new Resource(html.getBytes(StandardCharsets.UTF_8), MediatypeService.XHTML));
         }
 
         var epubWriter = new EpubWriter();
-        try {
-            epubWriter.write(epub, Files.newOutputStream(outputFileDir));
+        try (var outputStream = Files.newOutputStream(outputFileDir)) {
+            epubWriter.write(epub, outputStream);
         } catch (IOException ex) {
             throw new IllegalStateException("Erro ao criar arquivo EPUB: " + outputFileDir.toAbsolutePath(), ex);
         }
-
     }
 
     @Override

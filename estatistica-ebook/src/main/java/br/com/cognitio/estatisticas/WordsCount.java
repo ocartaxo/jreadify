@@ -1,4 +1,4 @@
-package br.com.cognito.estatisticas;
+package br.com.cognitio.estatisticas;
 
 import java.util.Map;
 import java.util.Set;
@@ -9,15 +9,7 @@ public class WordsCount {
     private final Map<String, Integer> map = new TreeMap<>();
 
     public void addWord(String word) {
-        Integer freq = map.get(word);
-
-        if (freq != null) {
-            freq++;
-        } else {
-            freq = 1;
-        }
-
-        map.put(word, freq);
+        map.merge(word, 1, Integer::sum);
     }
 
     public Set<Map.Entry<String, Integer>> entrySet() {

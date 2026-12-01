@@ -7,9 +7,8 @@ import java.nio.file.Path;
 public interface JReadifyParams {
 
     EbookFormat getFormat();
-    Path getMdFilesDir();
-    Path getOutputFilesDir();
-    boolean isVerboseMode();
 
-    void parseArgs(String[] args);
+    Path getMdFilesDir();
+
+    Path getOutputFilesDir();
 }

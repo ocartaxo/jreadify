@@ -17,17 +17,17 @@ public class HTMLAssembler implements EbookAssembler {
     private static final String NON_ASCII = "[^\\p{ASCII}]";
     private static final String NON_WORDS_PATTERN = "[^\\w]";
     private static final String HTML_TEMPLATE = """
-                        <!DOCTYPE html>
-                        <html lang="pt-br">
-                        <head>
-                            <meta charset="UTF-8">
-                            <title>%s</title>
-                        </head>
-                        <body>
-                            %s
-                        </body>
-                        </html>
-                        """;
+            <!DOCTYPE html>
+            <html lang="pt-br">
+            <head>
+                <meta charset="UTF-8">
+                <title>%s</title>
+            </head>
+            <body>
+                %s
+            </body>
+            </html>
+            """;
 
     @Override
     public void assemble(Ebook ebook) {
@@ -37,25 +37,21 @@ public class HTMLAssembler implements EbookAssembler {
             int i = 1;
             for (var chapter : ebook.chapters()) {
                 var chapterFileName = getHTMLFileNameChapter(i++, chapter);
-
                 var chapterFileHTML = htmlDir.resolve(chapterFileName);
-
                 var html = HTML_TEMPLATE.formatted(chapter.getTitle(), chapter.getHtmlContent());
 
                 Files.writeString(chapterFileHTML, html, StandardCharsets.UTF_8);
             }
-        } catch (IOException ex){
-            System.err.println(ex.getMessage());
-            throw new IllegalStateException("Error ao criar HTML: " + outputFileDir.toAbsolutePath(), ex);
+        } catch (IOException ex) {
+            throw new IllegalStateException("Erro ao criar HTML: " + outputFileDir.toAbsolutePath(), ex);
         }
-
     }
 
     private String getHTMLFileNameChapter(int i, Chapter chapter) {
-        return i + " - " + removeAccents(chapter.getTitle().toLowerCase())
+        String rawTitle = chapter.getTitle() != null ? chapter.getTitle() : "chapter";
+        return i + "_" + removeAccents(rawTitle.toLowerCase())
                 .replaceAll(NON_WORDS_PATTERN, "")
                 + ".html";
-
     }
 
     private String removeAccents(String text) {
