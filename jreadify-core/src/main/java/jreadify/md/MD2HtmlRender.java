@@ -6,7 +6,6 @@ import jreadify.plugin.Plugins;
 import org.commonmark.node.Node;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
-import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -15,15 +14,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
-@Component
 public class MD2HtmlRender {
 
     private final Plugins plugins;
 
     public MD2HtmlRender(Plugins plugins) {
-        this.plugins = plugins;
+        this.plugins = Objects.requireNonNull(plugins);
     }
 
     public List<Chapter> render(Path mdFilesDir) {

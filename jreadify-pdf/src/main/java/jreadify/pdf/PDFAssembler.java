@@ -11,13 +11,11 @@ import com.itextpdf.layout.properties.AreaBreakType;
 import jreadify.application.EbookAssembler;
 import jreadify.domain.Ebook;
 import jreadify.domain.EbookFormat;
-import org.springframework.stereotype.Component;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-@Component
 public class PDFAssembler implements EbookAssembler {
 
     @Override

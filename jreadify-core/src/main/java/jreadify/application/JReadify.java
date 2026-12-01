@@ -5,12 +5,11 @@ import jreadify.domain.Ebook;
 import jreadify.domain.EbookFormat;
 import jreadify.md.MD2HtmlRender;
 import jreadify.plugin.Plugins;
-import org.springframework.stereotype.Component;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 
-@Component
 public class JReadify {
 
     private final MD2HtmlRender md2HtmlRender;
@@ -18,9 +17,9 @@ public class JReadify {
     private final Plugins plugins;
 
     public JReadify(MD2HtmlRender md2HtmlRender, List<EbookAssembler> ebookAssemblers, Plugins plugins) {
-        this.md2HtmlRender = md2HtmlRender;
+        this.md2HtmlRender = Objects.requireNonNull(md2HtmlRender);
         this.ebookAssemblers = List.copyOf(ebookAssemblers);
-        this.plugins = plugins;
+        this.plugins = Objects.requireNonNull(plugins);
     }
 
     public void execute(JReadifyParams params) {

@@ -1,6 +1,7 @@
-package jreadify.application;
+package jreadify.cli;
 
-import jreadify.cli.Main;
+import jreadify.application.JReadify;
+import jreadify.application.JReadifyParams;
 import jreadify.domain.EbookFormat;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

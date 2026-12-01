@@ -4,14 +4,12 @@ import jreadify.application.EbookAssembler;
 import jreadify.domain.Chapter;
 import jreadify.domain.Ebook;
 import jreadify.domain.EbookFormat;
-import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.text.Normalizer;
 
-@Component
 public class HTMLAssembler implements EbookAssembler {
 
     private static final String NON_ASCII = "[^\\p{ASCII}]";
